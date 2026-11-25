@@ -1,0 +1,22 @@
+# Build artifacts
+/bin/
+*.exe
+*.o
+*.so
+
+# Go
+vendor/
+*.test
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Embedded firmware
+firmware/

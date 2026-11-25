@@ -1,0 +1,27 @@
+---
+# Build gnotify and install the binary to /usr/local/bin.
+- name: Install Go runtime
+  ansible.builtin.package:
+    name: golang
+    state: present
+
+- name: Check out gnotify source
+  ansible.builtin.git:
+    repo: "{{ gnotify_repo | default('https://github.com/ccoupe/gnotify.git') }}"
+    dest: '/opt/gnotify'
+    version: main
+  when: ansible_os_family != "Darwin"
+
+- name: Build gnotify binary
+  ansible.builtin.shell: |
+    make build
+  args:
+    chdir: '/opt/gnotify'
+  when: ansible_os_family != "Darwin"
+
+- name: Install binary to /usr/local/bin
+  ansible.builtin.copy:
+    src: '/opt/gnotify/bin/{{ gnotify_bin }}'
+    dest: '{{ gnotify_install_dir }}/{{ gnotify_bin }}'
+    mode: '0755'
+  when: ansible_os_family != "Darwin"

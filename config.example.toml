@@ -1,0 +1,63 @@
+# gnotify configuration
+#
+# This is an example configuration. Copy to /etc/gnotify/config.toml or a
+# per-host location and adjust the values.
+
+[device]
+# Device name used in MQTT topics (homie/<device>/display/text).
+name = "gnotify"
+
+[display]
+# Backend: "console" (default), "gogui", or "embedded".
+# backend = "console"
+backend = "gogui"
+# Display window title (gogui backend).
+title = "gnotify"
+# Window size in pixels (gogui backend).
+width = 800
+height = 600
+# Installed font family; empty uses the go-gui default. Tune per machine.
+# Examples: "DejaVu Sans" on Linux, "Helvetica" on macOS (if installed).
+font_name = "Helvetica"
+# Fixed go-gui font size in logical pixels, NOT physical screen pixels.
+# Actual line spacing comes from font metrics. No automatic font scaling.
+font_height = 120
+# Text is centered in a two-line viewport; longer messages page every second.
+
+[mqtt]
+# MQTT broker address.
+broker = "tcp://localhost:1883"
+# Client ID. Use a unique value for each running instance.
+client_id = "gnotify"
+# Topic prefix. The default is "homie".
+topic_prefix = "homie"
+# Display sub-topic. The default is "display/text".
+display_topic = "display/text"
+# Whether to also subscribe to the legacy /set alias.
+subscribe_set_alias = true
+
+[http]
+# HTTP listen address.
+addr = "0.0.0.0:8080"
+
+[queue]
+# Maximum queue depth.
+max_entries = 5
+# Entry expiry in seconds.
+expiry_seconds = 300
+# Display re-evaluation interval in seconds.
+# scheduler_interval_seconds = 60
+scheduler_interval_seconds = 2
+
+[idle]
+# Screensaver shown while the queue is empty. When the queue has been empty
+# for delay_seconds, the display switches to a clock: the date (DD/MM) on the
+# top line and the time (HH:MM, 24-hour) on the bottom line. It updates once
+# per second and resumes notifications as soon as one arrives.
+enabled = true
+# Seconds the queue must stay empty before the clock appears.
+delay_seconds = 120
+# Go time reference-time layouts for the top and bottom lines. The defaults
+# render DD/MM over a 24-hour HH:MM. Use "03:04" for a 12-hour clock.
+# date_format = "02/01"
+# time_format = "15:04"

@@ -1,0 +1,13 @@
+---
+# Deploy per-host configuration.
+- name: Create config directory
+  ansible.builtin.file:
+    path: '{{ gnotify_config_dir }}'
+    state: directory
+    mode: '0755'
+
+- name: Deploy gnotify config
+  ansible.builtin.template:
+    src: templates/config.toml.j2
+    dest: '{{ gnotify_config_file }}'
+    mode: '0644'

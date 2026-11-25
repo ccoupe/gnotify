@@ -1,0 +1,20 @@
+---
+# Install and enable a systemd service for gnotify (Linux only).
+- name: Install systemd service
+  ansible.builtin.template:
+    src: templates/gnotify.service.j2
+    dest: /etc/systemd/system/gnotify.service
+    mode: '0644'
+  when: ansible_system == "Linux"
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: ansible_system == "Linux"
+
+- name: Enable and start gnotify
+  ansible.builtin.systemd:
+    name: gnotify
+    enabled: true
+    state: started
+  when: ansible_system == "Linux"

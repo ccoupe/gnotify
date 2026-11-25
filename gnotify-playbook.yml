@@ -1,0 +1,19 @@
+---
+- name: gnotify deployment
+  hosts: gnotify
+  gather_facts: true
+  become: true
+  vars:
+    gnotify_bin: gnotify
+    gnotify_install_dir: /usr/local/bin
+    gnotify_config_dir: /etc/gnotify
+    gnotify_config_file: /etc/gnotify/config.toml
+  tasks:
+    - name: Build and install gnotify
+      include_tasks: tasks/build.yml
+
+    - name: Deploy configuration
+      include_tasks: tasks/config.yml
+
+    - name: Install systemd service
+      include_tasks: tasks/service.yml
