@@ -5,7 +5,7 @@
 
 [device]
 # Device name used in MQTT topics (homie/<device>/display/text).
-name = "gnotify"
+name = "mini6-notify"
 
 [display]
 # Backend: "console" (default), "gogui", or "embedded".
@@ -26,9 +26,9 @@ font_height = 120
 
 [mqtt]
 # MQTT broker address.
-broker = "tcp://localhost:1883"
+broker = "tcp://bronco.allhat.org:1883"
 # Client ID. Use a unique value for each running instance.
-client_id = "gnotify"
+client_id = "mini6-notify"
 # Topic prefix. The default is "homie".
 topic_prefix = "homie"
 # Display sub-topic. The default is "display/text".
@@ -60,4 +60,5 @@ delay_seconds = 120
 # Go time reference-time layouts for the top and bottom lines. The defaults
 # render DD/MM over a 24-hour HH:MM. Use "03:04" for a 12-hour clock.
 # date_format = "02/01"
+date_format = "01/02"
 # time_format = "15:04"

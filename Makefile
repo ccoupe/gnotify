@@ -15,12 +15,22 @@ LDFLAGS ?= -ldflags "-s -w"
 GUI_TAGS ?= gogui
 
 # Targets
-.PHONY: build build-nogui run run-nogui test clean install lint vet tidy help
+LINUX_TARGETS := build-linux-amd64 build-linux-arm64
+.PHONY: build build-linux $(LINUX_TARGETS) build-nogui run run-nogui test clean install lint vet tidy help
 
 ## build: compile the gnotify binary with the go-gui display backend
 build:
 	@mkdir -p $(BIN_DIR)
 	go build -tags $(GUI_TAGS) $(GOFLAGS) $(LDFLAGS) -o $(BIN_DIR)/$(BINARY) $(PKG)
+
+## build-linux: cross-compile both Linux go-gui binaries
+build-linux: $(LINUX_TARGETS)
+
+## build-linux-amd64: cross-compile the Linux x86_64 go-gui binary
+## build-linux-arm64: cross-compile the Linux aarch64 go-gui binary
+$(LINUX_TARGETS): build-linux-%:
+	@mkdir -p "$(BIN_DIR)"
+	GOOS=linux GOARCH=$* CGO_ENABLED=0 go build -tags gogui $(GOFLAGS) $(LDFLAGS) -o "$(BIN_DIR)/$(BINARY)-linux-$*" $(PKG)
 
 ## build-nogui: compile a headless binary (console backend, no go-gui window)
 build-nogui:

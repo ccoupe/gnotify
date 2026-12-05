@@ -26,6 +26,7 @@ go-gui rendering.
 
 ```sh
 make build          # build the desktop GUI binary (go-gui, default)
+make build-linux    # cross-build Linux go-gui binaries for x86_64 and aarch64
 make build-nogui    # build a headless binary that falls back to the console
 make run            # build and run with the default config
 make run-nogui      # build and run a headless binary
@@ -40,6 +41,12 @@ The default `make build` links the go-gui window backend. Select
 `backend = "gogui"` config logs a warning and falls back to the console.
 The native GUI event loop runs on the main thread; closing the window stops
 the service, and Ctrl-C requests the window close.
+
+`make build-linux` writes `bin/gnotify-linux-amd64` (x86_64) and
+`bin/gnotify-linux-arm64` (aarch64). Use `make build-linux-amd64` or
+`make build-linux-arm64` to build just one. These targets use Go 1.27 or newer
+and do not need a C cross-compiler; the Linux host still needs a desktop
+session (X11 or Wayland) to open the window.
 
 ## Logging
 
